@@ -1,0 +1,64 @@
+<div class="kanban-container">
+  <h1>Kanban Board</h1>
+
+  <div class="columns-container">
+    @for (column of columns(); track column.id) {
+      <div
+        class="kanban-column"
+        [class.drag-over]="draggedOverColumn === column.id"
+        (dragover)="dragOver($event, column.id)"
+        (dragleave)="dragLeave($event)"
+        (drop)="drop($event, column.id)"
+      >
+        <div class="column-header">
+          <h2>{{ column.title }}</h2>
+          <span class="card-count">{{ column.todoIds.length }}</span>
+        </div>
+
+        <div class="cards-container">
+          @for (todoId of column.todoIds; track todoId) {
+            @if (todos().find(t => t.id === todoId)) {
+              @let todo = todos().find(t => t.id === todoId)!;
+              <div
+                class="kanban-card"
+                [class.done]="todo.done"
+                draggable="true"
+                (dragstart)="dragStart($event, todo.id)"
+                (dragend)="draggedTodo = null"
+              >
+                <div class="card-content">
+                  <h3>{{ todo.text }}</h3>
+                  <div class="card-actions">
+                    <button
+                      class="toggle-btn"
+                      (click)="toggleTodo(todo.id)"
+                      [attr.aria-label]="todo.done ? 'Mark as incomplete' : 'Mark as complete'"
+                    >
+                      {{ todo.done ? ' undone' : ' done' }}
+                    </button>
+                    <button
+                      class="delete-btn"
+                      (click)="deleteTodo(todo.id)"
+                      aria-label="Delete todo"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+
+          <div class="add-card" (click)="addTodo(column.id)">
+            <span class="plus-sign">+</span>
+            <span>Add Card</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="add-column">
+    <button>+ Add Column</button>
+  </div>
+</div>

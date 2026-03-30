@@ -1,0 +1,72 @@
+<div class="container">
+  <h1>Project Todo App</h1>
+
+  <div class="projects-section">
+    <div class="project-tabs">
+      @for (project of projects(); track project.id) {
+        <div
+          class="project-tab"
+          [class.active]="project.id === selectedId()"
+          (click)="selectProject(project.id)"
+        >
+          <span class="project-name">{{ project.name }}</span>
+          <span class="todo-count">({{ project.todos.length }})</span>
+          <button
+            class="delete-project"
+            (click)="deleteProject(project.id); $event.stopPropagation()"
+          >
+            ×
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="add-project">
+      <input
+        type="text"
+        [value]="projectName()"
+        (input)="projectName.set($any($event.target).value)"
+        (keyup.enter)="addProject()"
+        placeholder="New project name..."
+      />
+      <button (click)="addProject()">New Project</button>
+    </div>
+  </div>
+
+  @if (selectedProject()) {
+    <div class="todo-section">
+      <h2>{{ selectedProject()!.name }}</h2>
+
+      <div class="input-group">
+        <input
+          type="text"
+          [value]="inputText()"
+          (input)="inputText.set($any($event.target).value)"
+          (keyup.enter)="addTodo()"
+          placeholder="Add a new task..."
+        />
+        <button (click)="addTodo()">Add</button>
+      </div>
+
+      <ul class="todo-list">
+        @for (todo of selectedProject()!.todos; track todo.id) {
+          <li [class.done]="todo.done">
+            <label>
+              <input type="checkbox" [checked]="todo.done" (change)="toggleTodo(todo.id)" />
+              <span>{{ todo.text }}</span>
+            </label>
+            <button class="delete-btn" (click)="removeTodo(todo.id)">×</button>
+          </li>
+        } @empty {
+          <li class="empty">No tasks yet. Add one above!</li>
+        }
+      </ul>
+
+      <div class="count">
+        {{ completedCount() }} / {{ selectedProject()!.todos.length }} completed
+      </div>
+    </div>
+  } @else {
+    <div class="empty">Create a project to get started!</div>
+  }
+</div>

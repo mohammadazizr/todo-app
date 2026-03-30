@@ -1,0 +1,190 @@
+.container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 2rem;
+  font-family: system-ui, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 2rem;
+}
+
+.projects-section {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.project-tab:hover {
+  border-color: #007bff;
+}
+
+.project-tab.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.project-tab .project-name {
+  font-weight: 500;
+}
+
+.todo-count {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.delete-project {
+  padding: 0 0.4rem;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  opacity: 0.5;
+}
+
+.delete-project:hover {
+  opacity: 1;
+  background: #dc3545;
+}
+
+.add-project {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.add-project input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.add-project button {
+  padding: 0.5rem 1rem;
+  background: #28a745;
+}
+
+.add-project button:hover {
+  background: #218838;
+}
+
+.todo-section h2 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.25rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+input[type='text'] {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+input[type='text']:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.todo-list li:last-child {
+  border-bottom: none;
+}
+
+.todo-list li.done span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.todo-list li label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  cursor: pointer;
+}
+
+.delete-btn {
+  padding: 0.25rem 0.75rem;
+  background: #dc3545;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  background: #c82333;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 2rem;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.count {
+  text-align: center;
+  margin-top: 1rem;
+  color: #666;
+  font-size: 0.9rem;
+}
